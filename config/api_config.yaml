@@ -1,0 +1,35 @@
+api:
+  base_url: "https://semantic-brandea-banao-dc049ed0.koyeb.app"
+  timeout: 30
+  retry_count: 3
+
+credentials:
+  username: "${AVI_USERNAME}"
+  password: "${AVI_PASSWORD}"
+
+endpoints:
+  tenant: "/api/tenant"
+  virtualservice: "/api/virtualservice"
+  serviceengine: "/api/serviceengine"
+
+test_cases:
+  - name: "Disable Virtual Service"
+    enabled: true
+    parallel: true
+    target_vs: "backend-vs-t1r_1000-1"
+
+    stages:
+      pre_fetch:
+        - tenant
+        - virtualservice
+        - serviceengine
+
+      pre_validation:
+        enabled: true
+
+      task:
+        payload:
+          enabled: false
+
+      post_validation:
+        enabled: true
